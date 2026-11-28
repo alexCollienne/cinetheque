@@ -25,6 +25,7 @@ export default function RootLayout() {
         <Stack.Screen name="(tabs)" options={{ headerShown: false, title: 'Cinéthèque' }} />
         <Stack.Screen name="movie/[id]" options={{ title: '' }} />
         <Stack.Screen name="search" options={{ title: 'Rechercher' }} />
+        <Stack.Screen name="scan" options={{ title: 'Scanner' }} />
       </Stack>
     </LibraryProvider>
   );
