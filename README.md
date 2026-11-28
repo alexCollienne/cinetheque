@@ -22,5 +22,17 @@ npm run typecheck
 npm run test:e2e     # Playwright (TMDB est mocké)
 ```
 
+## Fonctionnalités
+
+- **Vidéothèque / À voir / Souhaits** : un film peut être dans plusieurs listes, tout est stocké sur l'appareil.
+- **Recherche** (loupe en haut à droite) : titres et synopsis en français.
+- **Scan** (icône code-barres) : caméra ou saisie manuelle de l'EAN, puis recherche pré-remplie.
+- **Bandes-annonces** : sur chaque fiche film et dans l'onglet *Annonces*, qui regroupe celles de tous tes films.
+
+## Limites connues
+
+- Le scan s'appuie sur UPCitemdb (gratuit, 100 codes/jour) qui bloque les appels depuis un navigateur : sur **web**, un code scanné ouvre une recherche manuelle. Sur Android/iOS, la recherche du titre est automatique.
+- Les listes ne sont pas synchronisées entre appareils.
+
 Données : [TMDB](https://www.themoviedb.org/) (recherche, affiches, bandes-annonces) et [UPCitemdb](https://www.upcitemdb.com/) (codes-barres).
 Les listes sont stockées localement sur l'appareil.
