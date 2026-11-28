@@ -31,3 +31,6 @@ export const toMovie = (m: TmdbMovie): Movie => ({
 
 export const getMovie = (id: number) =>
   get<MovieDetails>(`/movie/${id}`, { append_to_response: 'videos', include_video_language: 'fr,en,null' });
+
+export const searchMovies = (query: string) =>
+  get<{ results: TmdbMovie[] }>('/search/movie', { query }).then((r) => r.results.map(toMovie));
