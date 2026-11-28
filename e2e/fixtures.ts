@@ -18,13 +18,15 @@ export async function mockTmdb(page: Page) {
     const url = new URL(route.request().url());
     const movie = [inception, dune].find((m) => url.pathname.endsWith(`/movie/${m.id}`));
     if (movie) return route.fulfill({ json: details(movie) });
+    const videosOf = [inception, dune].find((m) => url.pathname.endsWith(`/movie/${m.id}/videos`));
+    if (videosOf) return route.fulfill({ json: details(videosOf).videos });
     if (url.pathname.endsWith('/search/movie')) {
       const q = url.searchParams.get('query')!.toLowerCase();
       return route.fulfill({ json: { results: [inception, dune].filter((m) => m.title.toLowerCase().includes(q)) } });
     }
     return route.fulfill({ status: 404, json: {} });
   });
-  await page.route(/youtube(-nocookie)?\.com/, (route) => route.fulfill({ body: '<html>trailer</html>', contentType: 'text/html' }));
+  await page.route(/youtube(-nocookie)?\.com|ytimg\.com/, (route) => route.fulfill({ body: '<html>trailer</html>', contentType: 'text/html' }));
 }
 
 /** Pre-fills the lists stored by the app (AsyncStorage = localStorage on web). */

@@ -46,6 +46,7 @@ export default function TabLayout() {
       <Tabs.Screen name="index" options={tab('Vidéothèque', 'film')} />
       <Tabs.Screen name="watchlist" options={tab('À voir', 'eye')} />
       <Tabs.Screen name="wishlist" options={tab('Souhaits', 'heart')} />
+      <Tabs.Screen name="trailers" options={{ ...tab('Bandes-annonces', 'play-circle'), tabBarLabel: 'Annonces' }} />
     </Tabs>
   );
 }
