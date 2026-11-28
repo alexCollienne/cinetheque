@@ -1,4 +1,5 @@
 import Feather from '@expo/vector-icons/Feather';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { Link, Tabs } from 'expo-router';
 import type { ComponentProps } from 'react';
 import { type ColorValue, Pressable, StyleSheet, View } from 'react-native';
@@ -13,6 +14,11 @@ const tab = (title: string, icon: ComponentProps<typeof Feather>['name']) => ({
 function HeaderActions() {
   return (
     <View style={styles.actions}>
+      <Link href="/scan" asChild>
+        <Pressable accessibilityLabel="Scanner un code-barres" hitSlop={8}>
+          <MaterialCommunityIcons name="barcode-scan" size={26} color={colors.ink} />
+        </Pressable>
+      </Link>
       <Link href="/search" asChild>
         <Pressable accessibilityLabel="Rechercher un film" hitSlop={8}>
           <Feather name="search" size={24} color={colors.ink} />
