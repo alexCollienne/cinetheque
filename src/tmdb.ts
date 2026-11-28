@@ -32,5 +32,18 @@ export const toMovie = (m: TmdbMovie): Movie => ({
 export const getMovie = (id: number) =>
   get<MovieDetails>(`/movie/${id}`, { append_to_response: 'videos', include_video_language: 'fr,en,null' });
 
+/** Best YouTube trailer key: French before English, trailers before teasers, official first. */
+export function pickTrailer(videos: Video[]): string | null {
+  const score = (v: Video) =>
+    (v.type === 'Trailer' ? 4 : v.type === 'Teaser' ? 2 : 0) + (v.iso_639_1 === 'fr' ? 8 : 0) + (v.official ? 1 : 0);
+  const best = videos.filter((v) => v.site === 'YouTube').sort((a, b) => score(b) - score(a))[0];
+  return best && score(best) > 0 ? best.key : null;
+}
+
+export const getTrailer = (id: number) =>
+  get<{ results: Video[] }>(`/movie/${id}/videos`, { include_video_language: 'fr,en,null' }).then((r) =>
+    pickTrailer(r.results),
+  );
+
 export const searchMovies = (query: string) =>
   get<{ results: TmdbMovie[] }>('/search/movie', { query }).then((r) => r.results.map(toMovie));

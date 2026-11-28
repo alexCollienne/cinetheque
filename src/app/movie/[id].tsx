@@ -5,8 +5,9 @@ import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-nat
 
 import { ListToggles } from '../../components/ListToggles';
 import { Poster } from '../../components/Poster';
+import { TrailerCard } from '../../components/TrailerCard';
 import { colors, fonts } from '../../theme';
-import { getMovie, imageUrl, type MovieDetails, toMovie } from '../../tmdb';
+import { getMovie, imageUrl, type MovieDetails, pickTrailer, toMovie } from '../../tmdb';
 
 export default function MovieScreen() {
   const id = Number(useLocalSearchParams<{ id: string }>().id);
@@ -38,6 +39,7 @@ export default function MovieScreen() {
       </View>
       <ListToggles movie={movie} />
       {!!details.overview && <Text style={styles.overview}>{details.overview}</Text>}
+      <TrailerCard movie={movie} videoKey={pickTrailer(details.videos.results)} showTitle={false} />
     </ScrollView>
   );
 }
