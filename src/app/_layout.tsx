@@ -3,6 +3,7 @@ import { Inter_400Regular, Inter_700Bold, useFonts } from '@expo-google-fonts/in
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 
+import { LibraryProvider } from '../library';
 import { colors, fonts } from '../theme';
 
 export default function RootLayout() {
@@ -10,7 +11,7 @@ export default function RootLayout() {
   if (!loaded) return null;
 
   return (
-    <>
+    <LibraryProvider>
       <StatusBar style="dark" />
       <Stack
         screenOptions={{
@@ -21,8 +22,9 @@ export default function RootLayout() {
           contentStyle: { backgroundColor: colors.paper },
         }}
       >
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="(tabs)" options={{ headerShown: false, title: 'Cinéthèque' }} />
+        <Stack.Screen name="movie/[id]" options={{ title: '' }} />
       </Stack>
-    </>
+    </LibraryProvider>
   );
 }
