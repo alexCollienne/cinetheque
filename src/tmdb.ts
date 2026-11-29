@@ -1,4 +1,5 @@
 import type { Movie } from './library';
+import { frenchPhysicalReleases, type PhysicalRelease, type ReleaseDates } from './releases';
 
 const BASE = 'https://api.themoviedb.org/3';
 
@@ -10,6 +11,7 @@ export type MovieDetails = TmdbMovie & {
   backdrop_path: string | null;
   genres: { id: number; name: string }[];
   videos: { results: Video[] };
+  release_dates: ReleaseDates;
 };
 
 async function get<T>(path: string, params: Record<string, string> = {}): Promise<T> {
@@ -30,7 +32,7 @@ export const toMovie = (m: TmdbMovie): Movie => ({
 });
 
 export const getMovie = (id: number) =>
-  get<MovieDetails>(`/movie/${id}`, { append_to_response: 'videos', include_video_language: 'fr,en,null' });
+  get<MovieDetails>(`/movie/${id}`, { append_to_response: 'videos,release_dates', include_video_language: 'fr,en,null' });
 
 /** Best YouTube trailer key: French before English, trailers before teasers, official first. */
 export function pickTrailer(videos: Video[]): string | null {
@@ -47,3 +49,32 @@ export const getTrailer = (id: number) =>
 
 export const searchMovies = (query: string) =>
   get<{ results: TmdbMovie[] }>('/search/movie', { query }).then((r) => r.results.map(toMovie));
+
+export type UpcomingRelease = PhysicalRelease & { movie: Movie };
+
+const MAX_PAGES = 5;
+
+async function discoverPhysical(from: string, to: string): Promise<TmdbMovie[]> {
+  const params = { region: 'FR', with_release_type: '5', 'release_date.gte': from, 'release_date.lte': to, sort_by: 'popularity.desc' };
+  const first = await get<{ results: TmdbMovie[]; total_pages: number }>('/discover/movie', params);
+  const more = await Promise.all(
+    Array.from({ length: Math.min(first.total_pages, MAX_PAGES) - 1 }, (_, i) =>
+      get<{ results: TmdbMovie[] }>('/discover/movie', { ...params, page: String(i + 2) }),
+    ),
+  );
+  return [first, ...more].flatMap((p) => p.results);
+}
+
+/** French DVD / Blu-ray / 4K releases between two ISO days, soonest first. */
+export async function getUpcomingReleases(from: string, to: string): Promise<UpcomingRelease[]> {
+  const movies = await discoverPhysical(from, to);
+  const perMovie = await Promise.all(
+    movies.map(async (m) => {
+      const dates = await get<ReleaseDates>(`/movie/${m.id}/release_dates`).catch(() => ({ results: [] }));
+      return frenchPhysicalReleases(dates)
+        .filter((r) => r.date >= from && r.date <= to)
+        .map((r) => ({ ...r, movie: toMovie(m) }));
+    }),
+  );
+  return perMovie.flat().sort((a, b) => a.date.localeCompare(b.date));
+}
