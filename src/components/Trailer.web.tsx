@@ -1,5 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 
+import { radius } from '../theme';
 import { embedUrl } from './trailerUrl';
 
 export function Trailer({ videoKey, title }: { videoKey: string; title: string }) {
@@ -16,4 +17,6 @@ export function Trailer({ videoKey, title }: { videoKey: string; title: string }
   );
 }
 
-const styles = StyleSheet.create({ frame: { width: '100%', aspectRatio: 16 / 9, backgroundColor: '#000' } });
+const styles = StyleSheet.create({
+  frame: { width: '100%', aspectRatio: 16 / 9, backgroundColor: '#000', borderRadius: radius.poster, overflow: 'hidden' },
+});

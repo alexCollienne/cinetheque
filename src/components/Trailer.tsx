@@ -1,6 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import { WebView } from 'react-native-webview';
 
+import { radius } from '../theme';
 import { embedUrl } from './trailerUrl';
 
 // YouTube refuses embeds without a referrer (error 153), so the iframe is served from an https base URL.
@@ -24,6 +25,6 @@ export function Trailer({ videoKey }: { videoKey: string; title: string }) {
 }
 
 const styles = StyleSheet.create({
-  frame: { width: '100%', aspectRatio: 16 / 9, backgroundColor: '#000' },
+  frame: { width: '100%', aspectRatio: 16 / 9, backgroundColor: '#000', borderRadius: radius.poster, overflow: 'hidden' },
   web: { backgroundColor: '#000' },
 });

@@ -20,7 +20,8 @@ test('opens a film from the library and adds it to the watchlist', async ({ page
 
   await page.getByRole('link', { name: 'Inception' }).click();
   await expect(page.getByText('Synopsis de Inception.')).toBeVisible();
-  await expect(page.getByText('2010 · 148 min · Science-Fiction')).toBeVisible();
+  await expect(page.getByText('2010, 2 h 28')).toBeVisible();
+  await expect(page.getByText('Science-Fiction')).toBeVisible();
   await expect(page.getByRole('switch', { name: 'Vidéothèque : Inception' })).toBeChecked();
 
   await page.getByRole('switch', { name: 'À voir : Inception' }).click();
@@ -34,4 +35,10 @@ test('keeps the lists after a reload', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('tab', { name: /Souhaits/ }).click();
   await expect(page.getByRole('link', { name: 'Dune' })).toBeVisible();
+});
+
+test('the empty library offers to scan or search', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Chercher un titre' }).click();
+  await expect(page.getByRole('textbox', { name: 'Rechercher un film' })).toBeVisible();
 });

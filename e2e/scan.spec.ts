@@ -9,7 +9,7 @@ async function enterBarcode(page: Page, code: string) {
   await page.goto('/');
   await page.getByRole('link', { name: 'Scanner un code-barres' }).click();
   await page.getByRole('textbox', { name: 'Code-barres' }).fill(code);
-  await page.getByText('OK', { exact: true }).click();
+  await page.getByRole('button', { name: 'Chercher' }).click();
 }
 
 test.beforeEach(async ({ page }) => mockTmdb(page));

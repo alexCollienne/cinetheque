@@ -1,5 +1,5 @@
-import { BebasNeue_400Regular } from '@expo-google-fonts/bebas-neue';
-import { Inter_400Regular, Inter_700Bold, useFonts } from '@expo-google-fonts/inter';
+import { InstrumentSans_400Regular, InstrumentSans_600SemiBold } from '@expo-google-fonts/instrument-sans';
+import { Unbounded_700Bold, useFonts } from '@expo-google-fonts/unbounded';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 
@@ -7,19 +7,19 @@ import { LibraryProvider } from '../library';
 import { colors, fonts } from '../theme';
 
 export default function RootLayout() {
-  const [loaded] = useFonts({ BebasNeue_400Regular, Inter_400Regular, Inter_700Bold });
+  const [loaded] = useFonts({ Unbounded_700Bold, InstrumentSans_400Regular, InstrumentSans_600SemiBold });
   if (!loaded) return null;
 
   return (
     <LibraryProvider>
-      <StatusBar style="dark" />
+      <StatusBar style="light" />
       <Stack
         screenOptions={{
-          headerStyle: { backgroundColor: colors.paper },
-          headerTitleStyle: { fontFamily: fonts.title, fontSize: 26, color: colors.ink },
-          headerTintColor: colors.ink,
+          headerStyle: { backgroundColor: colors.blue },
+          headerTitleStyle: { fontFamily: fonts.display, fontSize: 18, color: colors.white },
+          headerTintColor: colors.white,
           headerShadowVisible: false,
-          contentStyle: { backgroundColor: colors.paper },
+          contentStyle: { backgroundColor: colors.blue },
         }}
       >
         <Stack.Screen name="(tabs)" options={{ headerShown: false, title: 'Cinéthèque' }} />
