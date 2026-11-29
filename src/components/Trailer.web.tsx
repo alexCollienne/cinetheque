@@ -3,11 +3,14 @@ import { StyleSheet, View } from 'react-native';
 import { radius } from '../theme';
 import { embedUrl } from './trailerUrl';
 
+// Safari blocks autoplay with sound when the tap happened outside the YouTube iframe,
+// so on web the player shows right away and the user's tap lands on YouTube's own play button.
 export function Trailer({ videoKey, title }: { videoKey: string; title: string }) {
   return (
     <View style={styles.frame}>
       <iframe
-        src={embedUrl(videoKey)}
+        src={embedUrl(videoKey, false)}
+        loading="lazy"
         title={`Bande-annonce : ${title}`}
         allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
         allowFullScreen

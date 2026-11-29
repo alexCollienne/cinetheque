@@ -2,7 +2,7 @@ import Feather from '@expo/vector-icons/Feather';
 import { Image } from 'expo-image';
 import { Link } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import type { Movie } from '../library';
 import { colors, fonts, radius } from '../theme';
@@ -10,10 +10,10 @@ import { getTrailer } from '../tmdb';
 import { Trailer } from './Trailer';
 import { thumbnailUrl } from './trailerUrl';
 
-/** Thumbnail that turns into the player on tap; `videoKey` skips the TMDB lookup when already known. */
+/** Native: thumbnail that turns into an autoplaying player on tap. Web: the player itself (see Trailer.web). */
 export function TrailerCard({ movie, videoKey, showTitle = true }: { movie: Movie; videoKey?: string | null; showTitle?: boolean }) {
   const [key, setKey] = useState<string | null | undefined>(videoKey);
-  const [playing, setPlaying] = useState(false);
+  const [playing, setPlaying] = useState(Platform.OS === 'web');
 
   useEffect(() => {
     if (videoKey === undefined) getTrailer(movie.id).then(setKey, () => setKey(null));
