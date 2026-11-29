@@ -3,9 +3,11 @@ import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { FormatBadges } from '../../components/FormatBadges';
 import { ListToggles } from '../../components/ListToggles';
 import { Poster } from '../../components/Poster';
 import { TrailerCard } from '../../components/TrailerCard';
+import { formatDay, frenchPhysicalReleases } from '../../releases';
 import { colors, fonts, radius } from '../../theme';
 import { getMovie, imageUrl, type MovieDetails, pickTrailer, toMovie } from '../../tmdb';
 
@@ -24,6 +26,7 @@ export default function MovieScreen() {
   if (!details) return <ActivityIndicator style={styles.message} color={colors.popcorn} />;
 
   const movie = toMovie(details);
+  const videoReleases = frenchPhysicalReleases(details.release_dates);
   const facts = [movie.year, details.runtime ? duration(details.runtime) : null].filter(Boolean).join(', ');
 
   return (
@@ -48,6 +51,17 @@ export default function MovieScreen() {
           </View>
         )}
         {!!details.overview && <Text style={styles.overview}>{details.overview}</Text>}
+        {videoReleases.length > 0 && (
+          <View style={styles.releases}>
+            <Text style={styles.section}>Sortie vidéo en France</Text>
+            {videoReleases.map((r) => (
+              <View key={r.date} style={styles.release}>
+                <Text style={styles.releaseDate}>{formatDay(r.date, true)}</Text>
+                <FormatBadges release={r} />
+              </View>
+            ))}
+          </View>
+        )}
         <Text style={styles.section}>Bande-annonce</Text>
         <TrailerCard movie={movie} videoKey={pickTrailer(details.videos.results)} showTitle={false} />
       </View>
@@ -76,6 +90,9 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
   },
   overview: { fontFamily: fonts.body, fontSize: 16, lineHeight: 25, color: colors.white },
+  releases: { gap: 12 },
+  release: { gap: 6 },
+  releaseDate: { fontFamily: fonts.medium, fontSize: 15, color: colors.white },
   section: { fontFamily: fonts.display, fontSize: 16, color: colors.white, marginTop: 8 },
   message: { margin: 32, fontFamily: fonts.body, fontSize: 16, color: colors.haze, textAlign: 'center' },
 });
