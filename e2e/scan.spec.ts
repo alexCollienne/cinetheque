@@ -3,7 +3,7 @@ import { expect, type Page, test } from '@playwright/test';
 import { cleanTitle } from '../src/barcode';
 import { mockTmdb } from './fixtures';
 
-const UPC = 'https://api.upcitemdb.com/prod/trial/lookup**';
+const BARCODE_API = /cinetheque-barcode\./;
 
 async function enterBarcode(page: Page, code: string) {
   await page.goto('/');
@@ -15,7 +15,7 @@ async function enterBarcode(page: Page, code: string) {
 test.beforeEach(async ({ page }) => mockTmdb(page));
 
 test('a known barcode leads to the matching film', async ({ page }) => {
-  await page.route(UPC, (r) => r.fulfill({ json: { items: [{ title: 'Inception [Blu-ray] (2010) Edition Collector' }] } }));
+  await page.route(BARCODE_API, (r) => r.fulfill({ json: { title: 'Inception [Blu-ray] (2010) Edition Collector' } }));
   await enterBarcode(page, '5051889004656');
 
   await expect(page.getByText('Code 5051889004656 : « Inception [Blu-ray] (2010) Edition Collector »')).toBeVisible();
@@ -26,7 +26,7 @@ test('a known barcode leads to the matching film', async ({ page }) => {
 });
 
 test('an unknown barcode falls back to a manual search', async ({ page }) => {
-  await page.route(UPC, (r) => r.fulfill({ status: 404, json: { code: 'INVALID_UPC' } }));
+  await page.route(BARCODE_API, (r) => r.fulfill({ json: { title: null } }));
   await enterBarcode(page, '123');
   await expect(page.getByText('Code 123 inconnu. Tape le titre du film.')).toBeVisible();
 });
