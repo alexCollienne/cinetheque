@@ -3,7 +3,7 @@ import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { TrailerCard } from '../../components/TrailerCard';
 import { LISTS, type ListKey, type Movie, useLibrary } from '../../library';
-import { colors, fonts } from '../../theme';
+import { colors, fonts, radius } from '../../theme';
 
 type Filter = ListKey | 'all';
 
@@ -38,18 +38,18 @@ export default function Trailers() {
           ))}
         </View>
       }
-      ListEmptyComponent={<Text style={styles.empty}>Ajoute des films pour voir leurs bandes-annonces ici.</Text>}
+      ListEmptyComponent={<Text style={styles.empty}>Les bandes-annonces des films de tes listes apparaîtront ici.</Text>}
       renderItem={({ item }) => <TrailerCard movie={item} />}
     />
   );
 }
 
 const styles = StyleSheet.create({
-  content: { padding: 16, gap: 28, maxWidth: 800, width: '100%', alignSelf: 'center' },
+  content: { padding: 16, paddingTop: 4, gap: 32, maxWidth: 760, width: '100%', alignSelf: 'center' },
   filters: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  filter: { borderWidth: 2, borderColor: colors.ink, paddingHorizontal: 12, paddingVertical: 6 },
-  filterOn: { backgroundColor: colors.ink },
-  filterText: { fontFamily: fonts.bold, fontSize: 13, color: colors.ink },
-  filterTextOn: { color: colors.mustard },
-  empty: { fontFamily: fonts.body, fontSize: 15, color: colors.muted, textAlign: 'center', marginTop: 40 },
+  filter: { borderRadius: radius.pill, paddingHorizontal: 16, paddingVertical: 9, backgroundColor: colors.deep },
+  filterOn: { backgroundColor: colors.popcorn },
+  filterText: { fontFamily: fonts.medium, fontSize: 14, color: colors.white },
+  filterTextOn: { color: colors.ink },
+  empty: { fontFamily: fonts.body, fontSize: 16, lineHeight: 24, color: colors.haze, marginTop: 24 },
 });

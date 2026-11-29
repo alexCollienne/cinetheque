@@ -1,13 +1,15 @@
 import { Image } from 'expo-image';
-import { Stack, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { ListToggles } from '../../components/ListToggles';
 import { Poster } from '../../components/Poster';
 import { TrailerCard } from '../../components/TrailerCard';
-import { colors, fonts } from '../../theme';
+import { colors, fonts, radius } from '../../theme';
 import { getMovie, imageUrl, type MovieDetails, pickTrailer, toMovie } from '../../tmdb';
+
+const duration = (min: number) => `${Math.floor(min / 60)} h ${String(min % 60).padStart(2, '0')}`;
 
 export default function MovieScreen() {
   const id = Number(useLocalSearchParams<{ id: string }>().id);
@@ -18,39 +20,62 @@ export default function MovieScreen() {
     getMovie(id).then(setDetails, () => setError(true));
   }, [id]);
 
-  if (error) return <Text style={styles.message}>Impossible de charger ce film.</Text>;
-  if (!details) return <ActivityIndicator style={styles.message} color={colors.red} />;
+  if (error) return <Text style={styles.message}>Ce film n'a pas pu être chargé. Vérifie ta connexion puis reviens en arrière.</Text>;
+  if (!details) return <ActivityIndicator style={styles.message} color={colors.popcorn} />;
 
   const movie = toMovie(details);
-  const meta = [movie.year, details.runtime ? `${details.runtime} min` : null, ...details.genres.map((g) => g.name)];
+  const facts = [movie.year, details.runtime ? duration(details.runtime) : null].filter(Boolean).join(', ');
 
   return (
-    <ScrollView contentContainerStyle={styles.content}>
-      <Stack.Screen options={{ title: movie.title }} />
+    <ScrollView contentContainerStyle={styles.page}>
       {details.backdrop_path && (
-        <Image source={imageUrl(details.backdrop_path, 'w780')} style={styles.backdrop} contentFit="cover" />
+        <Image source={imageUrl(details.backdrop_path, 'w1280')} style={styles.backdrop} contentFit="cover" />
       )}
-      <View style={styles.head}>
-        <Poster path={movie.poster} title={movie.title} width={110} />
-        <View style={styles.headText}>
-          <Text style={styles.title}>{movie.title}</Text>
-          <Text style={styles.meta}>{meta.filter(Boolean).join(' · ')}</Text>
+      <View style={styles.content}>
+        <View style={[styles.head, details.backdrop_path && styles.headOverlap]}>
+          <Poster path={movie.poster} title={movie.title} width={112} />
+          <View style={styles.headText}>
+            <Text style={styles.title}>{movie.title}</Text>
+            {!!facts && <Text style={styles.facts}>{facts}</Text>}
+          </View>
         </View>
+        <ListToggles movie={movie} />
+        {details.genres.length > 0 && (
+          <View style={styles.genres}>
+            {details.genres.map((g) => (
+              <Text key={g.id} style={styles.genre}>{g.name}</Text>
+            ))}
+          </View>
+        )}
+        {!!details.overview && <Text style={styles.overview}>{details.overview}</Text>}
+        <Text style={styles.section}>Bande-annonce</Text>
+        <TrailerCard movie={movie} videoKey={pickTrailer(details.videos.results)} showTitle={false} />
       </View>
-      <ListToggles movie={movie} />
-      {!!details.overview && <Text style={styles.overview}>{details.overview}</Text>}
-      <TrailerCard movie={movie} videoKey={pickTrailer(details.videos.results)} showTitle={false} />
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  content: { padding: 16, gap: 18, maxWidth: 800, width: '100%', alignSelf: 'center' },
-  backdrop: { width: '100%', aspectRatio: 16 / 9, borderWidth: 2, borderColor: colors.ink },
+  page: { paddingBottom: 40 },
+  backdrop: { width: '100%', maxWidth: 1100, alignSelf: 'center', aspectRatio: 16 / 9, maxHeight: 420 },
+  content: { padding: 16, gap: 20, maxWidth: 760, width: '100%', alignSelf: 'center' },
   head: { flexDirection: 'row', gap: 16, alignItems: 'flex-end' },
-  headText: { flex: 1, gap: 6 },
-  title: { fontFamily: fonts.title, fontSize: 38, lineHeight: 40, color: colors.ink },
-  meta: { fontFamily: fonts.body, fontSize: 13, color: colors.muted },
-  overview: { fontFamily: fonts.body, fontSize: 15, lineHeight: 23, color: colors.ink },
-  message: { margin: 32, fontFamily: fonts.body, color: colors.muted, textAlign: 'center' },
+  headOverlap: { marginTop: -64 },
+  headText: { flex: 1, gap: 6, paddingBottom: 4 },
+  title: { fontFamily: fonts.display, fontSize: 24, lineHeight: 30, color: colors.white },
+  facts: { fontFamily: fonts.medium, fontSize: 15, color: colors.haze },
+  genres: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
+  genre: {
+    fontFamily: fonts.body,
+    fontSize: 13,
+    color: colors.haze,
+    borderWidth: 1,
+    borderColor: colors.line,
+    borderRadius: radius.pill,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+  },
+  overview: { fontFamily: fonts.body, fontSize: 16, lineHeight: 25, color: colors.white },
+  section: { fontFamily: fonts.display, fontSize: 16, color: colors.white, marginTop: 8 },
+  message: { margin: 32, fontFamily: fonts.body, fontSize: 16, color: colors.haze, textAlign: 'center' },
 });

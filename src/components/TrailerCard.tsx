@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import type { Movie } from '../library';
-import { colors, fonts } from '../theme';
+import { colors, fonts, radius } from '../theme';
 import { getTrailer } from '../tmdb';
 import { Trailer } from './Trailer';
 import { thumbnailUrl } from './trailerUrl';
@@ -27,13 +27,13 @@ export function TrailerCard({ movie, videoKey, showTitle = true }: { movie: Movi
           {movie.year ? <Text style={styles.year}>  {movie.year}</Text> : null}
         </Link>
       )}
-      {key === null && <Text style={styles.none}>Pas de bande-annonce disponible.</Text>}
+      {key === null && <Text style={styles.none}>TMDB ne propose pas de bande-annonce pour ce film.</Text>}
       {key && playing && <Trailer videoKey={key} title={movie.title} />}
       {key && !playing && (
         <Pressable onPress={() => setPlaying(true)} accessibilityLabel={`Lire la bande-annonce : ${movie.title}`}>
           <Image source={thumbnailUrl(key)} style={styles.thumb} contentFit="cover" />
           <View style={styles.play}>
-            <Feather name="play" size={28} color={colors.paper} />
+            <Feather name="play" size={26} color={colors.ink} />
           </View>
         </Pressable>
       )}
@@ -42,19 +42,20 @@ export function TrailerCard({ movie, videoKey, showTitle = true }: { movie: Movi
 }
 
 const styles = StyleSheet.create({
-  card: { gap: 8 },
-  title: { fontFamily: fonts.title, fontSize: 26, color: colors.ink },
-  year: { fontFamily: fonts.body, fontSize: 14, color: colors.muted },
-  none: { fontFamily: fonts.body, fontSize: 14, color: colors.muted },
-  thumb: { width: '100%', aspectRatio: 16 / 9, borderWidth: 2, borderColor: colors.ink, backgroundColor: colors.ink },
+  card: { gap: 10 },
+  title: { fontFamily: fonts.display, fontSize: 16, lineHeight: 22, color: colors.white },
+  year: { fontFamily: fonts.body, fontSize: 14, color: colors.haze },
+  none: { fontFamily: fonts.body, fontSize: 15, color: colors.haze },
+  thumb: { width: '100%', aspectRatio: 16 / 9, borderRadius: radius.poster, backgroundColor: colors.deep },
   play: {
     position: 'absolute',
     alignSelf: 'center',
     top: '50%',
-    marginTop: -32,
-    width: 64,
-    height: 64,
-    backgroundColor: colors.red,
+    marginTop: -30,
+    width: 60,
+    height: 60,
+    borderRadius: 30,
+    backgroundColor: colors.popcorn,
     alignItems: 'center',
     justifyContent: 'center',
     paddingLeft: 4,

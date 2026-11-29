@@ -5,7 +5,7 @@ import { FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-na
 import { ListToggles } from '../components/ListToggles';
 import { Poster } from '../components/Poster';
 import type { Movie } from '../library';
-import { colors, fonts } from '../theme';
+import { colors, fonts, radius } from '../theme';
 import { searchMovies } from '../tmdb';
 
 export default function SearchScreen() {
@@ -33,14 +33,14 @@ export default function SearchScreen() {
         value={query}
         onChangeText={setQuery}
         placeholder="Titre du film…"
-        placeholderTextColor={colors.muted}
+        placeholderTextColor={colors.haze}
         autoFocus
         autoCorrect={false}
         returnKeyType="search"
         accessibilityLabel="Rechercher un film"
         style={styles.input}
       />
-      {error && <Text style={styles.hint}>Recherche impossible, vérifie ta connexion.</Text>}
+      {error && <Text style={styles.hint}>La recherche n'a pas abouti. Vérifie ta connexion et réessaie.</Text>}
       <FlatList
         data={results}
         keyExtractor={(m) => String(m.id)}
@@ -67,22 +67,22 @@ export default function SearchScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, padding: 16, gap: 12, maxWidth: 800, width: '100%', alignSelf: 'center' },
+  container: { flex: 1, padding: 16, gap: 12, maxWidth: 760, width: '100%', alignSelf: 'center' },
   input: {
-    borderWidth: 2,
-    borderColor: colors.ink,
-    backgroundColor: colors.card,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
+    backgroundColor: colors.deep,
+    borderRadius: radius.field,
+    paddingHorizontal: 16,
+    paddingVertical: 14,
     fontFamily: fonts.body,
     fontSize: 16,
-    color: colors.ink,
+    color: colors.white,
+    outlineColor: colors.popcorn,
   },
-  list: { gap: 12, paddingBottom: 32 },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 10, borderBottomWidth: 1, borderBottomColor: '#D9CFBF', paddingBottom: 12 },
-  rowMain: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 12 },
-  rowText: { flex: 1 },
-  title: { fontFamily: fonts.bold, fontSize: 15, color: colors.ink },
-  year: { fontFamily: fonts.body, fontSize: 13, color: colors.muted },
-  hint: { fontFamily: fonts.body, fontSize: 14, color: colors.muted },
+  list: { paddingBottom: 32 },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: colors.line },
+  rowMain: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 14 },
+  rowText: { flex: 1, gap: 2 },
+  title: { fontFamily: fonts.medium, fontSize: 16, color: colors.white },
+  year: { fontFamily: fonts.body, fontSize: 14, color: colors.haze },
+  hint: { fontFamily: fonts.body, fontSize: 15, lineHeight: 22, color: colors.haze },
 });

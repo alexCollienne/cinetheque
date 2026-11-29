@@ -15,13 +15,13 @@ function HeaderActions() {
   return (
     <View style={styles.actions}>
       <Link href="/scan" asChild>
-        <Pressable accessibilityLabel="Scanner un code-barres" hitSlop={8}>
-          <MaterialCommunityIcons name="barcode-scan" size={26} color={colors.ink} />
+        <Pressable accessibilityLabel="Scanner un code-barres" hitSlop={8} style={styles.action}>
+          <MaterialCommunityIcons name="barcode-scan" size={22} color={colors.white} />
         </Pressable>
       </Link>
       <Link href="/search" asChild>
-        <Pressable accessibilityLabel="Rechercher un film" hitSlop={8}>
-          <Feather name="search" size={24} color={colors.ink} />
+        <Pressable accessibilityLabel="Rechercher un film" hitSlop={8} style={styles.action}>
+          <Feather name="search" size={20} color={colors.white} />
         </Pressable>
       </Link>
     </View>
@@ -32,15 +32,16 @@ export default function TabLayout() {
   return (
     <Tabs
       screenOptions={{
-        headerStyle: { backgroundColor: colors.paper, borderBottomWidth: 3, borderBottomColor: colors.ink },
-        headerTitleStyle: { fontFamily: fonts.title, fontSize: 30, color: colors.ink },
+        headerStyle: { backgroundColor: colors.blue, height: 96 },
+        headerTitleAlign: 'left',
+        headerTitleStyle: { fontFamily: fonts.display, fontSize: 24, color: colors.white },
         headerShadowVisible: false,
         headerRight: HeaderActions,
-        sceneStyle: { backgroundColor: colors.paper },
-        tabBarStyle: { backgroundColor: colors.ink, borderTopWidth: 0 },
-        tabBarActiveTintColor: colors.mustard,
-        tabBarInactiveTintColor: colors.paper,
-        tabBarLabelStyle: { fontFamily: fonts.bold, fontSize: 11 },
+        sceneStyle: { backgroundColor: colors.blue },
+        tabBarStyle: { backgroundColor: colors.deep, borderTopWidth: 0, height: 64, paddingTop: 6 },
+        tabBarActiveTintColor: colors.popcorn,
+        tabBarInactiveTintColor: colors.haze,
+        tabBarLabelStyle: { fontFamily: fonts.medium, fontSize: 11 },
       }}
     >
       <Tabs.Screen name="index" options={tab('Vidéothèque', 'film')} />
@@ -52,5 +53,13 @@ export default function TabLayout() {
 }
 
 const styles = StyleSheet.create({
-  actions: { flexDirection: 'row', gap: 20, marginRight: 16 },
+  actions: { flexDirection: 'row', gap: 10, marginRight: 16 },
+  action: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: colors.deep,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
 });

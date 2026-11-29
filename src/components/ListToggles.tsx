@@ -2,7 +2,7 @@ import Feather from '@expo/vector-icons/Feather';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { LISTS, type ListKey, type Movie, useLibrary } from '../library';
-import { colors, fonts } from '../theme';
+import { colors, fonts, radius } from '../theme';
 
 const ICONS = { collection: 'film', watchlist: 'eye', wishlist: 'heart' } as const;
 
@@ -21,7 +21,7 @@ export function ListToggles({ movie, compact }: { movie: Movie; compact?: boolea
             accessibilityLabel={`${LISTS[list].label} : ${movie.title}`}
             style={[styles.chip, on && styles.chipOn, compact && styles.compact]}
           >
-            <Feather name={on ? 'check' : ICONS[list]} size={compact ? 14 : 16} color={on ? colors.paper : colors.ink} />
+            <Feather name={on ? 'check' : ICONS[list]} size={16} color={on ? colors.ink : colors.white} />
             {!compact && <Text style={[styles.label, on && styles.labelOn]}>{LISTS[list].action}</Text>}
           </Pressable>
         );
@@ -35,15 +35,14 @@ const styles = StyleSheet.create({
   chip: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
-    borderWidth: 2,
-    borderColor: colors.ink,
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    backgroundColor: colors.card,
+    gap: 8,
+    borderRadius: radius.pill,
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    backgroundColor: colors.deep,
   },
-  chipOn: { backgroundColor: colors.red, borderColor: colors.red },
-  compact: { paddingHorizontal: 8, paddingVertical: 6 },
-  label: { fontFamily: fonts.bold, fontSize: 13, color: colors.ink },
-  labelOn: { color: colors.paper },
+  chipOn: { backgroundColor: colors.popcorn },
+  compact: { width: 38, height: 38, paddingHorizontal: 0, paddingVertical: 0, justifyContent: 'center' },
+  label: { fontFamily: fonts.medium, fontSize: 14, color: colors.white },
+  labelOn: { color: colors.ink },
 });

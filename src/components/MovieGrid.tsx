@@ -3,22 +3,32 @@ import { FlatList, Pressable, StyleSheet, Text, useWindowDimensions, View } from
 
 import { LISTS, type ListKey, useLibrary } from '../library';
 import { colors, fonts } from '../theme';
+import { Button } from './Button';
 import { Poster } from './Poster';
 
-const GAP = 14;
+const GAP = 12;
+const MAX_WIDTH = 1100;
 
 export function MovieGrid({ list }: { list: ListKey }) {
   const { lists } = useLibrary();
   const { width } = useWindowDimensions();
-  const columns = Math.max(2, Math.floor(width / 170));
-  const cardWidth = (Math.min(width, 1100) - GAP * (columns + 1)) / columns;
+  const columns = Math.max(2, Math.floor(Math.min(width, MAX_WIDTH) / 125));
+  const cardWidth = (Math.min(width, MAX_WIDTH) - GAP * (columns + 1)) / columns;
   const movies = lists[list];
 
   if (!movies.length) {
     return (
       <View style={styles.empty}>
-        <Text style={styles.emptyTitle}>Bobine vide</Text>
-        <Text style={styles.emptyText}>{LISTS[list].empty}</Text>
+        <Text style={styles.emptyTitle}>{LISTS[list].empty}</Text>
+        <Text style={styles.emptyText}>Scanne le code-barres d'un boîtier ou cherche un titre pour l'ajouter.</Text>
+        <View style={styles.emptyActions}>
+          <Link href="/scan" asChild>
+            <Button label="Scanner un boîtier" primary />
+          </Link>
+          <Link href="/search" asChild>
+            <Button label="Chercher un titre" />
+          </Link>
+        </View>
       </View>
     );
   }
@@ -46,11 +56,12 @@ export function MovieGrid({ list }: { list: ListKey }) {
 }
 
 const styles = StyleSheet.create({
-  content: { padding: GAP, gap: GAP + 6, maxWidth: 1100, width: '100%', alignSelf: 'center' },
-  count: { fontFamily: fonts.bold, fontSize: 12, color: colors.muted, textTransform: 'uppercase', letterSpacing: 1 },
-  title: { fontFamily: fonts.bold, fontSize: 14, color: colors.ink, marginTop: 8 },
-  year: { fontFamily: fonts.body, fontSize: 12, color: colors.muted },
-  empty: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 32 },
-  emptyTitle: { fontFamily: fonts.title, fontSize: 44, color: colors.red },
-  emptyText: { fontFamily: fonts.body, fontSize: 15, color: colors.muted, textAlign: 'center' },
+  content: { padding: GAP, paddingHorizontal: 16, paddingTop: 4, gap: GAP + 8, maxWidth: MAX_WIDTH, width: '100%' },
+  count: { fontFamily: fonts.medium, fontSize: 14, color: colors.haze },
+  title: { fontFamily: fonts.medium, fontSize: 13, lineHeight: 17, color: colors.white, marginTop: 8 },
+  year: { fontFamily: fonts.body, fontSize: 12, color: colors.haze },
+  empty: { flex: 1, justifyContent: 'center', padding: 24, gap: 12, maxWidth: 480, width: '100%', alignSelf: 'center' },
+  emptyTitle: { fontFamily: fonts.display, fontSize: 22, lineHeight: 30, color: colors.white },
+  emptyText: { fontFamily: fonts.body, fontSize: 16, lineHeight: 24, color: colors.haze },
+  emptyActions: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 8 },
 });
