@@ -9,8 +9,8 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with: { node-version: 22.22.0, cache: npm }
       - run: npm ci
       - run: npm run typecheck
@@ -25,15 +25,15 @@ jobs:
     permissions: { pages: write, id-token: write }
     environment: { name: github-pages, url: '${{ steps.deploy.outputs.page_url }}' }
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with: { node-version: 22.22.0, cache: npm }
       - run: npm ci
       - run: npm run build:web && cp dist/index.html dist/404.html
         env:
           EXPO_BASE_URL: /${{ github.event.repository.name }}
           EXPO_PUBLIC_TMDB_KEY: ${{ secrets.TMDB_KEY }}
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with: { path: dist }
-      - uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@v5
         id: deploy
