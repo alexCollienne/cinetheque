@@ -10,14 +10,16 @@ export function cleanTitle(raw: string) {
     .trim();
 }
 
+// Cloudflare Worker in worker/: relays UPCitemdb (which blocks browsers) and caches answers.
+const BARCODE_API = 'https://cinetheque-barcode.WORKERS_SUBDOMAIN.workers.dev';
+
 /** Product title for an EAN/UPC, or null when unknown or unreachable. */
 export async function lookupBarcode(code: string): Promise<string | null> {
   try {
-    // ponytail: UPCitemdb free tier (100 lookups/day, no CORS on web); swap for a keyed DB behind a proxy if it falls short.
-    const res = await fetch(`https://api.upcitemdb.com/prod/trial/lookup?upc=${encodeURIComponent(code)}`);
+    const res = await fetch(`${BARCODE_API}/?code=${encodeURIComponent(code)}`);
     if (!res.ok) return null;
-    const data: { items?: { title?: string }[] } = await res.json();
-    return data.items?.[0]?.title ?? null;
+    const data: { title?: string | null } = await res.json();
+    return data.title ?? null;
   } catch {
     return null;
   }
